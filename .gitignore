@@ -1,0 +1,26 @@
+# Dependencias
+node_modules/
+.pnp
+.pnp.js
+
+# Build de producción
+dist/
+build/
+
+# Entorno y logs
+.env
+.env.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archivos de prueba generados
+test/output-test.docx
+*.docx
+
+# Apuntes privados y guías de estudio
+private_doc/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

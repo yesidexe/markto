@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Evita que Tailwind (img { display: block }) desfase FontMetrics en html2canvas */
+@layer base {
+  img {
+    display: inline-block;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #020617;
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+/* Hoja A4 virtual (792px - 112px padding = 680px ancho útil a 96 DPI) */
+.word-page {
+  background-color: #ffffff;
+  color: #1e293b;
+  min-height: 842px;
+  height: auto !important;
+  width: 100%;
+  max-width: 792px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow:
+    0 20px 45px -12px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+  padding: 48px 56px;
+  border-radius: 6px;
+  display: block;
+  box-sizing: border-box;
+}
+
+.word-page.show-page-guides {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 1008px,
+    rgba(59, 130, 246, 0.35) 1008px,
+    rgba(59, 130, 246, 0.35) 1010px
+  );
+  background-origin: content-box;
+}
+
+.word-page p,
+.word-page li,
+.word-page tr,
+.word-page blockquote,
+.word-page pre,
+.word-page img,
+.word-page .pdf-heading {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.word-page h1,
+.word-page h2,
+.word-page h3,
+.word-page h4,
+.word-page h5,
+.word-page h6,
+.word-page .pdf-heading {
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+@keyframes smoothFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelSwitch {
+  from {
+    opacity: 0.72;
+    transform: translateY(4px) scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalFadeZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: smoothFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-panel-switch {
+  animation: panelSwitch 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 0.16s ease-out forwards;
+}
+
+.animate-modal-in {
+  animation: modalFadeZoom 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-in {
+  animation: toastSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-panel-switch,
+  .animate-backdrop-in,
+  .animate-modal-in,
+  .animate-toast-in {
+    animation: none !important;
+  }
+}
